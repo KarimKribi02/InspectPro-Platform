@@ -1,0 +1,95 @@
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #F8FAFC;
+}
+
+.main-bg { -fx-background-color: #F8FAFC; }
+
+/* Sidebar */
+.sidebar { -fx-background-color: #0F172A; -fx-padding: 24 14 24 14; -fx-spacing: 6; }
+.sidebar-title { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.sidebar-subtitle { -fx-text-fill: #94A3B8; -fx-font-size: 11px; }
+.nav-button {
+    -fx-background-color: transparent; -fx-text-fill: #CBD5E1; -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 16 12 16; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 14px;
+}
+.nav-button:hover { -fx-background-color: #1E293B; -fx-text-fill: white; }
+.nav-button-active { -fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; }
+.nav-button-active:hover { -fx-background-color: #1D4ED8; }
+.logout-button {
+    -fx-background-color: #1E293B; -fx-text-fill: #FCA5A5; -fx-alignment: CENTER;
+    -fx-padding: 12 16 12 16; -fx-background-radius: 8; -fx-cursor: hand;
+}
+.logout-button:hover { -fx-background-color: #7F1D1D; -fx-text-fill: white; }
+
+/* Typography */
+.page-title { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0F172A; }
+.section-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F172A; }
+.muted { -fx-text-fill: #64748B; }
+.error-label { -fx-text-fill: #DC2626; }
+
+/* Cards */
+.card {
+    -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.08), 12, 0, 0, 3);
+}
+.kpi-value { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0F172A; }
+.kpi-label { -fx-font-size: 12px; -fx-text-fill: #64748B; }
+
+/* Buttons */
+.primary-button {
+    -fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-background-radius: 8; -fx-padding: 10 18 10 18; -fx-cursor: hand;
+}
+.primary-button:hover { -fx-background-color: #1D4ED8; }
+.primary-button:disabled { -fx-opacity: 0.6; }
+.secondary-button {
+    -fx-background-color: #E2E8F0; -fx-text-fill: #0F172A; -fx-background-radius: 8;
+    -fx-padding: 10 18 10 18; -fx-cursor: hand;
+}
+.secondary-button:hover { -fx-background-color: #CBD5E1; }
+
+/* Inputs */
+.text-field, .password-field, .combo-box-base, .combo-box {
+    -fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 8;
+    -fx-background-radius: 8; -fx-padding: 6 10 6 10;
+}
+.text-field:focused, .password-field:focused, .combo-box:focused { -fx-border-color: #2563EB; }
+.combo-box { -fx-padding: 2 4 2 4; }
+.form-label { -fx-text-fill: #334155; -fx-font-weight: bold; -fx-font-size: 12px; }
+
+/* Tables */
+.table-view {
+    -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+}
+.table-view .column-header-background { -fx-background-color: #F1F5F9; -fx-background-radius: 12 12 0 0; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent; -fx-size: 40; -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+.table-view .column-header .label { -fx-text-fill: #334155; -fx-font-weight: bold; }
+.table-row-cell { -fx-background-color: white; -fx-cell-size: 42; -fx-border-color: transparent transparent #F1F5F9 transparent; }
+.table-row-cell:odd { -fx-background-color: #FCFDFE; }
+.table-row-cell:selected { -fx-background-color: #DBEAFE; }
+.table-row-cell:selected .text { -fx-fill: #0F172A; }
+.table-cell { -fx-alignment: CENTER_LEFT; -fx-text-fill: #0F172A; }
+
+/* Badges */
+.badge { -fx-padding: 3 10 3 10; -fx-background-radius: 20; -fx-font-size: 11px; -fx-font-weight: bold; }
+.badge-available { -fx-background-color: #DCFCE7; -fx-text-fill: #15803D; }
+.badge-rented { -fx-background-color: #FFEDD5; -fx-text-fill: #C2410C; }
+.badge-maintenance { -fx-background-color: #FEE2E2; -fx-text-fill: #B91C1C; }
+.badge-neutral { -fx-background-color: #E2E8F0; -fx-text-fill: #334155; }
+
+/* Login */
+.login-bg { -fx-background-color: linear-gradient(to bottom right, #0F172A, #1E3A8A); }
+.login-card {
+    -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 40;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 30, 0, 0, 10);
+}
+
+.scroll-pane { -fx-background-color: transparent; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.image-frame { -fx-background-color: #F1F5F9; -fx-background-radius: 8; -fx-padding: 4; }
+
