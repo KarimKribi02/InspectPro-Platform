@@ -9,7 +9,11 @@ import com.inspectpro.backend.repository.ContractRepository;
 import com.inspectpro.backend.repository.InspectionRepository;
 import com.inspectpro.backend.repository.UserRepository;
 import com.inspectpro.backend.repository.VehicleRepository;
+import com.inspectpro.backend.service.PdfReportService;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -40,15 +44,18 @@ public class InspectionController {
     private final ContractRepository contractRepository;
     private final VehicleRepository vehicleRepository;
     private final UserRepository userRepository;
+    private final PdfReportService pdfReportService;
 
     public InspectionController(InspectionRepository inspectionRepository,
                                 ContractRepository contractRepository,
                                 VehicleRepository vehicleRepository,
-                                UserRepository userRepository) {
+                                UserRepository userRepository,
+                                PdfReportService pdfReportService) {
         this.inspectionRepository = inspectionRepository;
         this.contractRepository = contractRepository;
         this.vehicleRepository = vehicleRepository;
         this.userRepository = userRepository;
+        this.pdfReportService = pdfReportService;
     }
 
     @Value("${file.upload-dir:uploads}")
@@ -58,6 +65,21 @@ public class InspectionController {
     @Transactional(readOnly = true)
     public List<Inspection> getByContract(@PathVariable Long contractId) {
         return inspectionRepository.findByContractId(contractId);
+    }
+
+    @GetMapping("/{id}/pdf")
+    public ResponseEntity<byte[]> downloadPdf(@PathVariable Long id) {
+        byte[] pdfBytes = pdfReportService.generateInspectionPdf(id);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDisposition(
+                ContentDisposition.inline()
+                        .filename("constat-inspection-" + id + ".pdf")
+                        .build()
+        );
+        return ResponseEntity.ok()
+                .headers(headers)
+                .body(pdfBytes);
     }
 
     @PostMapping

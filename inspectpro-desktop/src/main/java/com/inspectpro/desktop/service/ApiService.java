@@ -11,6 +11,9 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -62,6 +65,37 @@ public final class ApiService {
             if (json == null || json.isBlank() || type == Void.class) return null;
             return mapper.readValue(json, type);
         }, onSuccess, onError);
+    }
+
+    /** Télécharge le constat PDF d'une inspection dans un fichier temporaire. */
+    public CompletableFuture<Path> downloadInspectionPdf(Long inspectionId) {
+        return CompletableFuture.supplyAsync(() -> {
+            String path = "/inspections/" + inspectionId + "/pdf";
+            try {
+                HttpRequest.Builder builder = HttpRequest.newBuilder()
+                        .uri(URI.create(BASE_URL + path))
+                        .timeout(Duration.ofSeconds(30))
+                        .header("Accept", "application/pdf")
+                        .GET();
+                if (SessionManager.isLoggedIn()) {
+                    builder.header("Authorization", "Bearer " + SessionManager.getToken());
+                }
+                HttpResponse<byte[]> response = client.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
+                int code = response.statusCode();
+                if (code >= 400 || code < 200) {
+                    String resp = response.body() == null ? "" : new String(response.body(), StandardCharsets.UTF_8);
+                    throw new RuntimeException("Erreur HTTP " + code + " (GET " + path + ")"
+                            + (resp.isBlank() ? "" : " : " + resp));
+                }
+                Path tempFile = Files.createTempFile("constat_" + inspectionId + "_", ".pdf");
+                Files.write(tempFile, response.body());
+                return tempFile;
+            } catch (RuntimeException e) {
+                throw e;
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
     }
 
     private <T> void run(ThrowingSupplier<T> task, Consumer<T> onSuccess, Consumer<Throwable> onError) {

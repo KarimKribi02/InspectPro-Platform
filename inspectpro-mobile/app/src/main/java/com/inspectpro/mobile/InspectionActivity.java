@@ -32,7 +32,6 @@ import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.gson.Gson;
 import com.inspectpro.mobile.model.Contract;
@@ -50,20 +49,21 @@ import java.util.concurrent.Executors;
 public class InspectionActivity extends AppCompatActivity {
 
     private static final String[] ZONES = {"AVANT_DROIT", "AVANT_GAUCHE", "ARRIERE", "PARE_CHOC", "INTERIEUR"};
-    private static final String[] SEVERITIES = {"LOW", "MEDIUM", "HIGH"};
     private static final String SIMULATED_GPS = "31.6295, -7.9811";
 
     private TextInputEditText etMileage, etNotes, etDamageDesc;
-    private TextView tvFuel;
+    private TextView tvFuelBadge;
+    private TextView btnSevLow, btnSevMedium, btnSevHigh;
     private SeekBar seekFuel;
-    private Spinner spZone, spSeverity;
+    private Spinner spZone;
     private ProgressBar progress;
     private DamageAdapter damageAdapter;
 
     private String contractJson, type;
+    private String selectedSeverity = "MEDIUM";
     private String lastGps = SIMULATED_GPS;
 
-    // Etat de la photo en cours
+    // État de la photo en cours
     private File pendingFile;
     private String pendingZone, pendingSeverity, pendingDesc;
 
@@ -97,36 +97,43 @@ public class InspectionActivity extends AppCompatActivity {
         type = getIntent().getStringExtra(Extras.TYPE);
         Contract contract = new Gson().fromJson(contractJson, Contract.class);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle(("CHECK_OUT".equals(type) ? "Check-out" : "Check-in") + " • " + contract.getClientName());
-        toolbar.setNavigationIcon(R.drawable.ic_back);
-        toolbar.setNavigationOnClickListener(v -> finish());
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        ((TextView) findViewById(R.id.tvToolbarTitle)).setText(
+                "CHECK_OUT".equals(type) ? "Inspection Check-out" : "Inspection Check-in");
 
         etMileage = findViewById(R.id.etMileage);
         etNotes = findViewById(R.id.etNotes);
         etDamageDesc = findViewById(R.id.etDamageDesc);
-        tvFuel = findViewById(R.id.tvFuel);
+        tvFuelBadge = findViewById(R.id.tvFuelBadge);
         seekFuel = findViewById(R.id.seekFuel);
         spZone = findViewById(R.id.spZone);
-        spSeverity = findViewById(R.id.spSeverity);
+        btnSevLow = findViewById(R.id.btnSevLow);
+        btnSevMedium = findViewById(R.id.btnSevMedium);
+        btnSevHigh = findViewById(R.id.btnSevHigh);
         progress = findViewById(R.id.progress);
 
-        if (contract.getVehicle() != null) {
-            if (contract.getVehicle().getMileage() != null)
+        if (contract != null && contract.getVehicle() != null) {
+            if (contract.getVehicle().getMileage() != null) {
                 etMileage.setText(String.valueOf(contract.getVehicle().getMileage()));
+            }
             if (contract.getVehicle().getFuelLevel() != null) {
-                seekFuel.setProgress(contract.getVehicle().getFuelLevel());
-                tvFuel.setText("Carburant : " + contract.getVehicle().getFuelLevel() + "%");
+                int fuel = contract.getVehicle().getFuelLevel();
+                seekFuel.setProgress(fuel);
+                tvFuelBadge.setText(fuel + "%");
             }
         }
 
         spZone.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, ZONES));
-        spSeverity.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, SEVERITIES));
+
+        btnSevLow.setOnClickListener(v -> selectSeverity("LOW"));
+        btnSevMedium.setOnClickListener(v -> selectSeverity("MEDIUM"));
+        btnSevHigh.setOnClickListener(v -> selectSeverity("HIGH"));
+        selectSeverity("MEDIUM");
 
         seekFuel.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
-                tvFuel.setText("Carburant : " + p + "%");
+                tvFuelBadge.setText(p + "%");
             }
 
             @Override public void onStartTrackingTouch(SeekBar s) {}
@@ -140,6 +147,18 @@ public class InspectionActivity extends AppCompatActivity {
 
         findViewById(R.id.btnPhoto).setOnClickListener(v -> requestPermissionsAndShoot());
         findViewById(R.id.btnSignatures).setOnClickListener(v -> goToSignatures());
+    }
+
+    private void selectSeverity(String severity) {
+        selectedSeverity = severity;
+        styleSeverityButton(btnSevLow, "LOW".equals(severity));
+        styleSeverityButton(btnSevMedium, "MEDIUM".equals(severity));
+        styleSeverityButton(btnSevHigh, "HIGH".equals(severity));
+    }
+
+    private void styleSeverityButton(TextView btn, boolean selected) {
+        btn.setBackgroundResource(selected ? R.drawable.bg_severity_selected : R.drawable.bg_severity_unselected);
+        btn.setTextColor(ContextCompat.getColor(this, selected ? R.color.white : R.color.text_body));
     }
 
     @Override
@@ -156,8 +175,10 @@ public class InspectionActivity extends AppCompatActivity {
         if (cam && loc) {
             launchCamera();
         } else {
-            permissionLauncher.launch(new String[]{Manifest.permission.CAMERA,
-                    Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION});
+            permissionLauncher.launch(new String[]{
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION});
         }
     }
 
@@ -167,7 +188,7 @@ public class InspectionActivity extends AppCompatActivity {
             if (!dir.exists()) dir.mkdirs();
             pendingFile = new File(dir, "damage_" + System.currentTimeMillis() + ".jpg");
             pendingZone = (String) spZone.getSelectedItem();
-            pendingSeverity = (String) spSeverity.getSelectedItem();
+            pendingSeverity = selectedSeverity;
             pendingDesc = String.valueOf(etDamageDesc.getText()).trim();
             Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", pendingFile);
             takePicture.launch(uri);
@@ -282,7 +303,7 @@ public class InspectionActivity extends AppCompatActivity {
         float bandH = lineH * 2 + pad;
 
         Paint band = new Paint();
-        band.setColor(Color.argb(210, 200, 0, 0));
+        band.setColor(Color.argb(220, 220, 38, 38));
         canvas.drawRect(0, h - bandH, w, h, band);
 
         canvas.drawText(line1, pad, h - bandH + pad / 2 + lineH * 0.9f, text);
@@ -294,12 +315,20 @@ public class InspectionActivity extends AppCompatActivity {
         String m = String.valueOf(etMileage.getText()).trim();
         if (m.isEmpty()) {
             etMileage.setError("Kilométrage requis");
+            etMileage.requestFocus();
+            return;
+        }
+        int mileage;
+        try {
+            mileage = Integer.parseInt(m);
+        } catch (NumberFormatException e) {
+            etMileage.setError("Valeur invalide");
             return;
         }
         Intent i = new Intent(this, SignatureValidationActivity.class);
         i.putExtra(Extras.CONTRACT_JSON, contractJson);
         i.putExtra(Extras.TYPE, type);
-        i.putExtra(Extras.MILEAGE, Integer.parseInt(m));
+        i.putExtra(Extras.MILEAGE, mileage);
         i.putExtra(Extras.FUEL, seekFuel.getProgress());
         i.putExtra(Extras.NOTES, String.valueOf(etNotes.getText()).trim());
         i.putExtra(Extras.GPS, lastGps.equals(SIMULATED_GPS) ? currentGps() : lastGps);
@@ -307,4 +336,3 @@ public class InspectionActivity extends AppCompatActivity {
         startActivity(i);
     }
 }
-

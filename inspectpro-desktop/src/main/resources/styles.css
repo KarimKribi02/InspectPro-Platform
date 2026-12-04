@@ -93,3 +93,53 @@
 .scroll-pane > .viewport { -fx-background-color: transparent; }
 .image-frame { -fx-background-color: #F1F5F9; -fx-background-radius: 8; -fx-padding: 4; }
 
+/* Audit & Comparateur Check-in / Check-out */
+.audit-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-border-color: #2563EB;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.10), 14, 0, 0, 4);
+}
+.audit-card-danger { -fx-border-color: #EF4444; }
+.audit-card-ok { -fx-border-color: #2563EB; }
+.audit-alert-danger {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #EF4444;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 16 12 16;
+}
+.audit-alert-danger-title { -fx-text-fill: #B91C1C; -fx-font-weight: bold; -fx-font-size: 14px; }
+.audit-alert-success {
+    -fx-background-color: #F0FDF4;
+    -fx-border-color: #22C55E;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 16 12 16;
+}
+.audit-alert-success-title { -fx-text-fill: #15803D; -fx-font-weight: bold; -fx-font-size: 14px; }
+.audit-badge-warning {
+    -fx-background-color: #FFEDD5;
+    -fx-text-fill: #C2410C;
+    -fx-border-color: #F97316;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.audit-info-banner {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 16 12 16;
+}
+
+

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="72dp"
+    android:viewportWidth="120"
+    android:viewportHeight="72">
+    <!-- Ground shadow -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M14,58 C14,55.5 34.5,54 60,54 C85.5,54 106,55.5 106,58 C106,60.2 85.5,61.5 60,61.5 C34.5,61.5 14,60.2 14,58 Z" />
+    <!-- SUV / Modern Sedan Body -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M16,44 L18,34 C19,31 22,29 27,28 L38,18 C41.5,15.2 46,14 52,14 H76 C82,14 87,16.5 91.5,21.5 L97,28.5 C102.5,29.8 106,33 106.5,38 L107,45 C107,47.8 104.8,50 102,50 H19 C16.8,50 15.3,47.8 16,44 Z" />
+    <!-- Metallic upper roof highlight -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M29,28 L39.5,19 C42.5,16.6 46.5,15.5 52,15.5 H75 C80.5,15.5 85,17.8 89,22.2 L94,28 Z" />
+    <!-- Front & Rear Windows -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M33.5,28 L42,20.2 C44.2,18.5 47,18 50.5,18 H61 V28 Z" />
+    <path
+        android:fillColor="#BFDBFE"
+        android:pathData="M64,18 H74.5 C78.5,18 82,19.8 85,23 L89,28 H64 Z" />
+    <!-- Side accent character line -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M24,35 H96 C97,35 97.5,35.8 97.5,36.5 C97.5,37.2 97,38 96,38 H24 C23,38 22.5,37.2 22.5,36.5 C22.5,35.8 23,35 24,35 Z" />
+    <!-- Headlight -->
+    <path
+        android:fillColor="#EFF6FF"
+        android:pathData="M98,32.5 H104.5 C105.3,32.5 106,33.5 106,34.8 C106,36 105.2,37 104,37 H98 Z" />
+    <!-- Taillight -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M16.5,33 H21.5 V37 H16.5 Z" />
+    <!-- Rear Wheel -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M34,39 A10,10 0 1,0 34,59 A10,10 0 1,0 34,39 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M34,43.5 A5.5,5.5 0 1,0 34,54.5 A5.5,5.5 0 1,0 34,43.5 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M34,47 A2,2 0 1,0 34,51 A2,2 0 1,0 34,47 Z" />
+    <!-- Front Wheel -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M88,39 A10,10 0 1,0 88,59 A10,10 0 1,0 88,39 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M88,43.5 A5.5,5.5 0 1,0 88,54.5 A5.5,5.5 0 1,0 88,43.5 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M88,47 A2,2 0 1,0 88,51 A2,2 0 1,0 88,47 Z" />
+</vector>
+

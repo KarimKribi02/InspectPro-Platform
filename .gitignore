@@ -40,7 +40,7 @@ gradle-app.setting
 .gradletasknamecache
 
 # --- Android ---
-*.apk
+
 *.aab
 *.ap_
 *.dex

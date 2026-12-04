@@ -24,13 +24,20 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public final class ApiClient {
 
     private static ApiService service;
+    private static String currentBaseUrl;
 
     private ApiClient() {}
 
-    public static synchronized ApiService get(Context context) {
-        if (service == null) {
-            final SessionManager session = new SessionManager(context);
+    public static synchronized void reset() {
+        service = null;
+        currentBaseUrl = null;
+    }
 
+    public static synchronized ApiService get(Context context) {
+        final SessionManager session = new SessionManager(context);
+        final String baseUrl = session.getBaseUrl();
+
+        if (service == null || !baseUrl.equals(currentBaseUrl)) {
             HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
             logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
@@ -45,11 +52,12 @@ public final class ApiClient {
                     .build();
 
             service = new Retrofit.Builder()
-                    .baseUrl(ApiService.BASE_URL)
+                    .baseUrl(baseUrl)
                     .client(client)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build()
                     .create(ApiService.class);
+            currentBaseUrl = baseUrl;
         }
         return service;
     }
@@ -97,4 +105,3 @@ public final class ApiClient {
         return trimmed.replace("\"", "");
     }
 }
-

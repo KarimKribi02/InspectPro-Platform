@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Outer white shield border -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,4 L54,12 V30 C54,45.5 44.6,56.2 32,60 C19.4,56.2 10,45.5 10,30 V12 Z" />
+    <!-- Inner navy shield body -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M32,7.6 L50.5,14.4 V29.8 C50.5,43.2 42.4,52.6 32,56.2 C21.6,52.6 13.5,43.2 13.5,29.8 V14.4 Z" />
+    <!-- Blue accent glow inside top of shield -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M16.5,25.5 C17.8,21.5 20.6,18.8 24.5,18.8 H39.5 C43.4,18.8 46.2,21.5 47.5,25.5 L49,28.5 V38.5 C49,39.9 47.9,41 46.5,41 H43.5 C42.4,41 41.5,40.1 41.5,39 V37.2 H22.5 V39 C22.5,40.1 21.6,41 20.5,41 H17.5 C16.1,41 15,39.9 15,38.5 V28.5 Z" />
+    <!-- Car windshield -->
+    <path
+        android:fillColor="#DBEAFE"
+        android:pathData="M21.2,26.5 L23.5,21.5 H40.5 L42.8,26.5 Z" />
+    <!-- Headlights -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,30.5 H24 C24.8,30.5 25.5,31.2 25.5,32 C25.5,32.8 24.8,33.5 24,33.5 H18 C17.2,33.5 16.5,32.8 16.5,32 C16.5,31.2 17.2,30.5 18,30.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,30.5 H46 C46.8,30.5 47.5,31.2 47.5,32 C47.5,32.8 46.8,33.5 46,33.5 H40 C39.2,33.5 38.5,32.8 38.5,32 C38.5,31.2 39.2,30.5 40,30.5 Z" />
+    <!-- Grille accent -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M27.5,30.8 H36.5 V34.2 H27.5 Z" />
+    <!-- Subtle check arc beneath car -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M22,45.5 L32,49.5 L42,45.5 L42,47.8 L32,52 L22,47.8 Z" />
+</vector>
+
